@@ -97,6 +97,49 @@ a.cta:active{transform:scale(.97)!important}
 .cta{animation:ring 3s ease-out infinite}}
 </style></head>
 <body>
+ <div id="passcode-gate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding:24px;">
+  <form id="passcode-form" style="width:100%;max-width:360px;background:#1e293b;border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.4);">
+    <h2 style="margin:0 0 8px;font-size:20px;">دخول محمي</h2>
+    <p style="margin:0 0 18px;font-size:14px;color:#cbd5e1;">أدخل رمز المرور لعرض الصفحة</p>
+    <input id="passcode-input" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز المرور" required style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;text-align:center;margin-bottom:12px;" />
+    <button type="submit" style="width:100%;padding:12px;border:none;border-radius:10px;background:#38bdf8;color:#0f172a;font-weight:700;font-size:15px;cursor:pointer;">دخول</button>
+    <p id="passcode-error" style="display:none;margin:12px 0 0;color:#f87171;font-size:13px;">رمز المرور غير صحيح</p>
+  </form>
+</div>
+
+<script>
+  (function () {
+    const CORRECT_CODE = "12321";
+    const STORAGE_KEY = "baalawi_unlocked_v1";
+    const gate = document.getElementById("passcode-gate");
+    const content = document.getElementById("site-content");
+    const form = document.getElementById("passcode-form");
+    const input = document.getElementById("passcode-input");
+    const errorMsg = document.getElementById("passcode-error");
+
+    function unlock() {
+      sessionStorage.setItem(STORAGE_KEY, "1");
+      if (gate) gate.style.display = "none";
+      if (content) content.style.display = "block";
+    }
+
+    if (sessionStorage.getItem(STORAGE_KEY) === "1") {
+      unlock();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (input.value.trim() === CORRECT_CODE) {
+        errorMsg.style.display = "none";
+        unlock();
+      } else {
+        errorMsg.style.display = "block";
+        input.value = "";
+        input.focus();
+      }
+    });
+  })();
+</script>
 <div id="rail" aria-hidden="true"><div id="rtrack"><div id="rfill"></div></div><div id="rnodes"></div></div>
 <main id="main"></main>
 <button id="cue" type="button" aria-label="الشاشة التالية"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
